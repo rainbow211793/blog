@@ -1,0 +1,139 @@
+---
+import {
+  siGithub,
+  siGmail,
+  siInstagram,
+  siReddit,
+  siRoblox,
+  siX,
+  siYoutube,
+} from 'simple-icons';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const socials = [
+  {
+    name: 'YouTube',
+    handle: '@curious_rainbow',
+    href: 'https://www.youtube.com/@curious_rainbow',
+    icon: siYoutube,
+  },
+  {
+    name: 'GitHub',
+    handle: '@rainbow211793',
+    href: 'https://github.com/rainbow211793',
+    icon: siGithub,
+  },
+  {
+    name: 'Reddit',
+    handle: 'u/rainbow211793',
+    href: 'https://www.reddit.com/user/rainbow211793/',
+    icon: siReddit,
+  },
+  {
+    name: 'Roblox',
+    handle: 'rainbow211793',
+    href: 'https://www.roblox.com/search/users?keyword=rainbow211793',
+    icon: siRoblox,
+  },
+  {
+    name: 'Instagram',
+    handle: '@rainbow211793',
+    href: 'https://www.instagram.com/rainbow211793/',
+    icon: siInstagram,
+  },
+  {
+    name: 'X',
+    handle: '@RLolcat',
+    href: 'https://x.com/RLolcat',
+    icon: siX,
+  },
+  {
+    name: 'Email',
+    handle: 'rainbow211793@gmail.com',
+    href: 'mailto:rainbow211793@gmail.com',
+    icon: siGmail,
+    external: false,
+  },
+];
+---
+
+<BaseLayout title="Socials" description="Find Rainbow on social media.">
+  <div class="page socials-page">
+    <h1>Socials</h1>
+    <p>Find me around the web:</p>
+    <div class="socials-list">
+      {socials.map((social) => (
+        <a
+          class="social-card"
+          href={social.href}
+          target={social.external === false ? undefined : '_blank'}
+          rel={social.external === false ? undefined : 'noopener noreferrer'}
+          aria-label={`${social.name}: ${social.handle}`}
+        >
+          <svg class="social-card__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d={social.icon.path} />
+          </svg>
+          <span class="social-card__text">
+            <span class="social-card__name">{social.name}</span>
+            <span class="social-card__handle">{social.handle}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .socials-page {
+    width: 100%;
+  }
+
+  .socials-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .social-card {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--foreground);
+    text-decoration: none;
+    transition: background 0.15s linear, border-color 0.15s linear;
+  }
+
+  .social-card:hover,
+  .social-card:focus-visible {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .social-card__icon {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    color: var(--accent);
+  }
+
+  .social-card__text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .social-card__name {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .social-card__handle {
+    overflow-wrap: anywhere;
+    font-size: 0.85em;
+  }
+</style>
